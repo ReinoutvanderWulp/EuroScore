@@ -3,6 +3,7 @@ import {Platform, Pressable, StyleSheet, Text, View} from 'react-native'
 import {router} from 'expo-router'
 import {Settings} from 'lucide-react-native'
 import BottomSheet from '@/components/BottomSheet'
+import GradientChip from '@/components/GradientChip'
 import {useAuth} from '@/context/AuthContext'
 import {ThemePreference, useThemePreference} from '@/context/ThemeContext'
 import {useThemeColors} from '@/hooks/useThemeColors'
@@ -39,14 +40,6 @@ const styles = StyleSheet.create({
   segment: {
     flex: 1,
     height: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderRadius: 12,
-  },
-  segmentText: {
-    fontSize: 15,
-    fontWeight: 'bold',
   },
   row: {
     height: 52,
@@ -85,27 +78,15 @@ const LogoutButton: FunctionComponent = () => {
 
         <Text style={[styles.label, {color: colors.muted}]}>Appearance</Text>
         <View style={styles.segments}>
-          {THEME_OPTIONS.map(option => {
-            const selected = preference === option.value
-            return (
-              <Pressable
-                key={option.value}
-                onPress={() => setPreference(option.value)}
-                style={[
-                  styles.segment,
-                  {
-                    borderColor: selected ? '#008000' : colors.border,
-                    backgroundColor: selected ? '#008000' : colors.surface,
-                  },
-                ]}
-                accessibilityRole="button"
-                accessibilityState={{selected}}>
-                <Text style={[styles.segmentText, {color: selected ? '#ffffff' : colors.text}]}>
-                  {option.label}
-                </Text>
-              </Pressable>
-            )
-          })}
+          {THEME_OPTIONS.map(option => (
+            <GradientChip
+              key={option.value}
+              label={option.label}
+              selected={preference === option.value}
+              onPress={() => setPreference(option.value)}
+              style={styles.segment}
+            />
+          ))}
         </View>
 
         <Pressable

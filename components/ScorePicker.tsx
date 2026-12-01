@@ -2,6 +2,7 @@ import {FunctionComponent, useState} from 'react'
 import {Pressable, StyleSheet, Text, View} from 'react-native'
 import {ChevronDown} from 'lucide-react-native'
 import BottomSheet from '@/components/BottomSheet'
+import GradientChip from '@/components/GradientChip'
 import {useThemeColors} from '@/hooks/useThemeColors'
 import {Points} from '@/types/Points'
 
@@ -42,14 +43,6 @@ const styles = StyleSheet.create({
   chip: {
     width: 72,
     height: 52,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderRadius: 14,
-  },
-  chipText: {
-    fontSize: 18,
-    fontWeight: 'bold',
   },
 })
 
@@ -76,25 +69,15 @@ const ScorePicker: FunctionComponent<ScorePickerProps> = ({value, onChange}) => 
       <BottomSheet visible={open} onClose={() => setOpen(false)}>
         <Text style={[styles.title, {color: colors.text}]}>Choose a score</Text>
         <View style={styles.grid}>
-          {options.map(points => {
-            const selected = points === value
-            return (
-              <Pressable
-                key={points}
-                onPress={() => choose(points)}
-                style={[
-                  styles.chip,
-                  {
-                    borderColor: selected ? '#008000' : colors.border,
-                    backgroundColor: selected ? '#008000' : colors.surface,
-                  },
-                ]}
-                accessibilityRole="button"
-                accessibilityState={{selected}}>
-                <Text style={[styles.chipText, {color: selected ? '#ffffff' : colors.text}]}>{points}</Text>
-              </Pressable>
-            )
-          })}
+          {options.map(points => (
+            <GradientChip
+              key={points}
+              label={String(points)}
+              selected={points === value}
+              onPress={() => choose(points)}
+              style={styles.chip}
+            />
+          ))}
         </View>
       </BottomSheet>
     </>

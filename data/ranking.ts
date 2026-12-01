@@ -1,4 +1,3 @@
-import {useCallback} from 'react'
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
 import {doc, getDoc, runTransaction} from 'firebase/firestore'
 import {useAuth} from '@/context/AuthContext'
@@ -77,11 +76,4 @@ export const useUpdateScore = () => {
       void queryClient.invalidateQueries({queryKey: key})
     },
   })
-}
-
-export const useRefreshData = () => {
-  const queryClient = useQueryClient()
-  return useCallback(() => {
-    void queryClient.invalidateQueries()
-  }, [queryClient])
 }

@@ -5,9 +5,9 @@ import Loading from '@/components/Loading'
 import RankingItem, {RANKING_ROW_HEIGHT} from '@/components/RankingItem'
 import StyledText from '@/components/StyledText'
 import {useGetParticipants} from '@/data/participants'
-import {POINTS_ALREADY_ASSIGNED, useGetRanking, useRefreshData, useUpdateScore} from '@/data/ranking'
-import {useAppToast} from '@/hooks/useAppToast'
+import {POINTS_ALREADY_ASSIGNED, useGetRanking, useUpdateScore} from '@/data/ranking'
 import {Points} from '@/types/Points'
+import {notify} from '@/utils/notify'
 
 const styles = StyleSheet.create({
   container: {
@@ -22,21 +22,26 @@ const RankingComponent: FunctionComponent = () => {
   const {data: participants, isLoading: participantsLoading} = useGetParticipants()
   const {data: rankings, isLoading: rankingsLoading} = useGetRanking()
   const updateScore = useUpdateScore()
-  const refreshData = useRefreshData()
-  const toast = useAppToast()
 
   if (participantsLoading || rankingsLoading) {
     return <Loading loadingText="scoreboard" />
   }
 
+  const countryName = (countryId: string) =>
+    participants?.find(p => p.id === countryId)?.country ?? 'another country'
+
   const handleScoreChange = (countryId: string, points: Points) => {
     if (!rankings) return
 
-    const isUsed = rankings.some(r => r.points === points && r.country_id !== countryId)
+    // 0 punten mag vaker voorkomen, alle andere scores maar één keer
+    const holder =
+      points !== 0 ? rankings.find(r => r.points === points && r.country_id !== countryId) : undefined
 
-    if (points !== 0 && isUsed) {
-      toast.warning('Points already assigned', "You've already given this score to another country!")
-      refreshData()
+    if (holder) {
+      notify(
+        'Points already assigned',
+        `You've already given ${points} points to ${countryName(holder.country_id)}. Choose another score or change that country first.`,
+      )
       return
     }
 
@@ -46,9 +51,9 @@ const RankingComponent: FunctionComponent = () => {
         // Bij een fout zet de hook de oude waarde terug, zodat de keuze meebeweegt
         onError: error => {
           if (error.message === POINTS_ALREADY_ASSIGNED) {
-            toast.warning('Points already assigned', "You've already given this score to another country!")
+            notify('Points already assigned', `You've already given ${points} points to another country.`)
           } else {
-            toast.error('Could not save your score', 'Please check your connection and try again.')
+            notify('Could not save your score', 'Please check your connection and try again.')
           }
         },
       },
