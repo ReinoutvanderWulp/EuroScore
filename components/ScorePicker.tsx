@@ -2,7 +2,7 @@ import {FunctionComponent, useState} from 'react'
 import {Pressable, StyleSheet, Text, View} from 'react-native'
 import {ChevronDown} from 'lucide-react-native'
 import BottomSheet from '@/components/BottomSheet'
-import GradientChip from '@/components/GradientChip'
+import GradientButton from '@/components/GradientButton'
 import {useThemeColors} from '@/hooks/useThemeColors'
 import {Points} from '@/types/Points'
 
@@ -43,6 +43,8 @@ const styles = StyleSheet.create({
   chip: {
     width: 72,
     height: 52,
+    paddingVertical: 0,
+    paddingHorizontal: 0,
   },
 })
 
@@ -70,7 +72,7 @@ const ScorePicker: FunctionComponent<ScorePickerProps> = ({value, onChange}) => 
         <Text style={[styles.title, {color: colors.text}]}>Choose a score</Text>
         <View style={styles.grid}>
           {options.map(points => (
-            <GradientChip
+            <GradientButton
               key={points}
               label={String(points)}
               selected={points === value}

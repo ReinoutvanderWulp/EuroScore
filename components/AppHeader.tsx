@@ -2,8 +2,8 @@ import {FunctionComponent} from 'react'
 import {Pressable, StyleSheet, Text, View} from 'react-native'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {ChevronLeft} from 'lucide-react-native'
-import GradientStyle from '@/components/GradientStyle'
-import LogoutButton from '@/components/LogoutButton'
+import Gradient from '@/components/Gradient'
+import AccountMenu from './AccountMenu'
 
 // Hoogte van de balk onder de statusbalk. Gelijk voor alle schermen.
 const HEADER_CONTENT_HEIGHT = 56
@@ -42,7 +42,7 @@ const AppHeader: FunctionComponent<AppHeaderProps> = ({title, onBack, showAccoun
 
   return (
     <View style={{height: top + HEADER_CONTENT_HEIGHT, paddingTop: top}}>
-      <GradientStyle topPosition={true} />
+      <Gradient corners="bottom" />
       <View style={styles.content}>
         {onBack ? (
           <Pressable onPress={onBack} style={styles.backButton} hitSlop={8} accessibilityLabel="Go back">
@@ -54,7 +54,7 @@ const AppHeader: FunctionComponent<AppHeaderProps> = ({title, onBack, showAccoun
         <Text style={styles.title} numberOfLines={1}>
           {title}
         </Text>
-        {showAccountButton && <LogoutButton />}
+        {showAccountButton && <AccountMenu/>}
       </View>
     </View>
   )

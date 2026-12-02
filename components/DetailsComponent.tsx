@@ -1,8 +1,8 @@
 import {FunctionComponent} from 'react'
-import {Image, ScrollView, StyleSheet} from 'react-native'
+import {Image, Linking, ScrollView, StyleSheet} from 'react-native'
 import {useLocalSearchParams} from 'expo-router'
 import FullWidthImage from '@/components/FullWidthImage'
-import LinkButton from '@/components/LinkButton'
+import GradientButton from '@/components/GradientButton'
 import Loading from '@/components/Loading'
 import StyledText from '@/components/StyledText'
 import {Badge, BadgeText} from '@/components/ui/badge'
@@ -14,6 +14,7 @@ import {Text} from '@/components/ui/text'
 import {VStack} from '@/components/ui/vstack'
 import {useGetParticipantByCountryName} from '@/data/participants'
 import {esc2026stage} from '@/utils/images'
+import {Music} from 'lucide-react-native'
 
 const styles = StyleSheet.create({
   content: {
@@ -57,6 +58,8 @@ const DetailsComponent: FunctionComponent = () => {
   if (!participant) {
     return <StyledText>Participant not found. Try another one!</StyledText>
   }
+
+  const spotifyUrl = participant.spotify_url
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
@@ -103,7 +106,16 @@ const DetailsComponent: FunctionComponent = () => {
           <Heading size="sm" className="text-typography-900">
             🎧 Listen to the song via Spotify
           </Heading>
-          <LinkButton url={participant.spotify_url} songName={participant.song} />
+          {spotifyUrl ? (
+            <GradientButton
+              label={`Listen to ${participant.song}`}
+              icon={<Music size={20} color="#ffffff" />}
+              accessibilityRole="link"
+              onPress={() => void Linking.openURL(spotifyUrl)}
+            />
+          ) : (
+            <StyledText>No spotify link available</StyledText>
+          )}
         </VStack>
 
         <FullWidthImage source={esc2026stage} />

@@ -16,6 +16,8 @@ import {Text} from '@/components/ui/text'
 import {VStack} from '@/components/ui/vstack'
 import {useAuth} from '@/context/AuthContext'
 import {useThemeColors} from '@/hooks/useThemeColors'
+import { loginPicture } from '@/utils/images'
+import FullWidthImage from '@/components/FullWidthImage'
 
 const styles = StyleSheet.create({
   safeArea: {
@@ -29,6 +31,11 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: 'center',
     padding: 24,
+  },
+  logo: {
+    width: 112,
+    height: 112,
+    alignSelf: 'center',
   },
 })
 
@@ -108,22 +115,23 @@ const Login: FunctionComponent = () => {
     <SafeAreaView style={[styles.safeArea, {backgroundColor: colors.background}]}>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <VStack space="xl">
-            <VStack space="xs">
-              <Heading size="3xl" className="text-typography-900">
-                EuroScore
+          <VStack space="xl" className="w-full">
+            <VStack space="sm" className="items-center">
+              <FullWidthImage source={loginPicture}/>
+              <Heading size="2xl" className="text-center text-typography-900">
+                {isSignUp ? 'Create your EuroScore account' : 'Welcome back to EuroScore!'}
               </Heading>
-              <Text size="md" className="text-typography-900">
-                {isSignUp ? 'Create your account to start scoring.' : 'Welcome back! Sign in to continue.'}
+              <Text size="md" className="text-center text-typography-900">
+                {isSignUp ? 'Create your account to start scoring.' : 'Sign in to continue.'}
               </Text>
             </VStack>
 
-            <VStack space="lg">
-              <FormControl>
+            <VStack space="lg" className="w-full">
+              <FormControl className="w-full">
                 <FormControlLabel>
                   <FormControlLabelText className="text-typography-900">Email</FormControlLabelText>
                 </FormControlLabel>
-                <Input size="lg" className="rounded-xl">
+                <Input size="lg" className="w-full rounded-xl">
                   <InputField
                     className="text-typography-900"
                     placeholder="you@example.com"
@@ -136,11 +144,11 @@ const Login: FunctionComponent = () => {
                 </Input>
               </FormControl>
 
-              <FormControl isInvalid={!!error}>
+              <FormControl isInvalid={!!error} className="w-full">
                 <FormControlLabel>
                   <FormControlLabelText className="text-typography-900">Password</FormControlLabelText>
                 </FormControlLabel>
-                <Input size="lg" className="rounded-xl">
+                <Input size="lg" className="w-full rounded-xl">
                   <InputField
                     className="text-typography-900"
                     type={showPassword ? 'text' : 'password'}
@@ -161,19 +169,19 @@ const Login: FunctionComponent = () => {
               </FormControl>
 
               {info && (
-                <Text size="sm" className="text-typography-900">
+                <Text size="sm" className="text-center text-typography-900">
                   {info}
                 </Text>
               )}
             </VStack>
 
-            <VStack space="sm">
-              <Button size="lg" className="rounded-full" isDisabled={!canSubmit} onPress={submit}>
+            <VStack space="sm" className="w-full">
+              <Button size="lg" className="w-full rounded-full" isDisabled={!canSubmit} onPress={submit}>
                 {busy ? <ButtonSpinner color="#ffffff" /> : <ButtonText>{isSignUp ? 'Sign up' : 'Sign in'}</ButtonText>}
               </Button>
 
               {!isSignUp && (
-                <Button variant="link" action="secondary" isDisabled={busy} onPress={forgotPassword}>
+                <Button variant="link" action="secondary" className="w-full" isDisabled={busy} onPress={forgotPassword}>
                   <ButtonText className="text-typography-900 underline">Forgot your password?</ButtonText>
                 </Button>
               )}
@@ -181,6 +189,7 @@ const Login: FunctionComponent = () => {
               <Button
                 variant="link"
                 action="secondary"
+                className="w-full"
                 onPress={() => {
                   setIsSignUp(prev => !prev)
                   setError(null)

@@ -2,7 +2,7 @@ import {FunctionComponent} from 'react'
 import {Tabs} from 'expo-router'
 import {ClipboardList, House, UserRound} from 'lucide-react-native'
 import AppHeader from '@/components/AppHeader'
-import GradientStyle from '@/components/GradientStyle'
+import Gradient from '@/components/Gradient'
 import {useThemeColors} from '@/hooks/useThemeColors'
 
 const TabsLayout: FunctionComponent = () => {
@@ -19,7 +19,7 @@ const TabsLayout: FunctionComponent = () => {
           backgroundColor: 'transparent',
           overflow: 'hidden',
         },
-        tabBarBackground: () => <GradientStyle topPosition={false} />,
+        tabBarBackground: () => <Gradient corners="top" />,
       }}>
       <Tabs.Screen
         name="index"

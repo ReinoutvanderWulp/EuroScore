@@ -3,7 +3,7 @@ import {Platform, Pressable, StyleSheet, Text, View} from 'react-native'
 import {router} from 'expo-router'
 import {Settings} from 'lucide-react-native'
 import BottomSheet from '@/components/BottomSheet'
-import GradientChip from '@/components/GradientChip'
+import GradientButton from '@/components/GradientButton'
 import {useAuth} from '@/context/AuthContext'
 import {ThemePreference, useThemePreference} from '@/context/ThemeContext'
 import {useThemeColors} from '@/hooks/useThemeColors'
@@ -40,6 +40,7 @@ const styles = StyleSheet.create({
   segment: {
     flex: 1,
     height: 44,
+    paddingVertical: 0,
   },
   row: {
     height: 52,
@@ -54,7 +55,7 @@ const styles = StyleSheet.create({
   },
 })
 
-const LogoutButton: FunctionComponent = () => {
+const AccountMenu: FunctionComponent = () => {
   const {user, logOut} = useAuth()
   const {preference, setPreference} = useThemePreference()
   const colors = useThemeColors()
@@ -79,7 +80,7 @@ const LogoutButton: FunctionComponent = () => {
         <Text style={[styles.label, {color: colors.muted}]}>Appearance</Text>
         <View style={styles.segments}>
           {THEME_OPTIONS.map(option => (
-            <GradientChip
+            <GradientButton
               key={option.value}
               label={option.label}
               selected={preference === option.value}
@@ -106,4 +107,4 @@ const LogoutButton: FunctionComponent = () => {
   )
 }
 
-export default LogoutButton
+export default AccountMenu

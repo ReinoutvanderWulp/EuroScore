@@ -1,0 +1,30 @@
+{
+  "entry": ["app/**/*.{ts,tsx}", "scripts/*.mjs", "*.config.{js,cjs,mjs,ts}"],
+  "project": ["**/*.{ts,tsx,js,mjs,cjs}"],
+  "ignore": ["components/ui/**", "types/*.d.ts", "android/**", "ios/**", ".expo/**"],
+  "ignoreDependencies": [
+    "expo-system-ui",
+    "expo-font",
+    "expo-linking",
+    "expo-constants",
+    "expo-splash-screen",
+    "react-native-screens",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-web",
+    "react-dom",
+    "react-native-worklets",
+    "react-native-reanimated",
+    "nativewind",
+    "tailwindcss",
+    "react-aria",
+    "react-stately",
+    "tailwind-variants",
+    "@expo/html-elements",
+    "@gluestack-ui/core",
+    "@gluestack-ui/utils",
+    "babel-plugin-module-resolver",
+    "baseline-browser-mapping",
+    "prettier-plugin-tailwindcss"
+  ]
+}

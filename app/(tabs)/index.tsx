@@ -2,7 +2,8 @@ import {type FunctionComponent} from 'react'
 import {ScrollView, StyleSheet, View} from 'react-native'
 import {StatusBar} from 'expo-status-bar'
 import FullWidthImage from '@/components/FullWidthImage'
-import ShowCountdowns from '@/components/ShowCountdowns'
+import ShowTimer from '@/components/ShowTimer'
+import {grandFinal} from '@/utils/dates'
 import StyledTitle from '@/components/StyledTitle'
 import {logo, logoBurgas} from '@/utils/images'
 import { SCREEN_PADDING } from '@/utils/layout'
@@ -19,13 +20,13 @@ const Index: FunctionComponent = () => {
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <View>
-        <ShowCountdowns />
+        <ShowTimer title="🏆 Countdown to the Eurovision Grand Final on Saturday the 15th of may 2027:" eventDate={grandFinal} showDuration={5} />
       </View>
       <StyledTitle>Welcome to EuroScore, your ultimate Eurovision companion! #UnitedByMusic 🎤</StyledTitle>
       <View>
         <FullWidthImage source={logo} />
         <StyledTitle>
-          Join us in 2027 on 11, 13 and 15 may! ✨ Live from Burgas in our host country Bulgaria! 🇧🇬
+          Join us in 2027 on the 11th, 13th and 15 of may! ✨ Live from Burgas in our host country Bulgaria! 🇧🇬
         </StyledTitle>
         <FullWidthImage source={logoBurgas} />
       </View>
