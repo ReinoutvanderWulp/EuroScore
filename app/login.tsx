@@ -2,7 +2,7 @@ import {FunctionComponent, useState} from 'react'
 import {KeyboardAvoidingView, Platform, ScrollView, StyleSheet} from 'react-native'
 import {SafeAreaView} from 'react-native-safe-area-context'
 import {Eye, EyeOff} from 'lucide-react-native'
-import {Button, ButtonSpinner, ButtonText} from '@/components/ui/button'
+import {Button, ButtonText} from '@/components/ui/button'
 import {
   FormControl,
   FormControlError,
@@ -18,6 +18,7 @@ import {useAuth} from '@/context/AuthContext'
 import {useThemeColors} from '@/hooks/useThemeColors'
 import { loginPicture } from '@/utils/images'
 import FullWidthImage from '@/components/FullWidthImage'
+import GradientButton from '@/components/GradientButton'
 
 const styles = StyleSheet.create({
   safeArea: {
@@ -176,9 +177,12 @@ const Login: FunctionComponent = () => {
             </VStack>
 
             <VStack space="sm" className="w-full">
-              <Button size="lg" className="w-full rounded-full" isDisabled={!canSubmit} onPress={submit}>
-                {busy ? <ButtonSpinner color="#ffffff" /> : <ButtonText>{isSignUp ? 'Sign up' : 'Sign in'}</ButtonText>}
-              </Button>
+              <GradientButton
+                label={isSignUp ? 'Sign up' : 'Sign in'}
+                onPress={submit}
+                loading={busy}
+                disabled={!canSubmit}
+              />
 
               {!isSignUp && (
                 <Button variant="link" action="secondary" className="w-full" isDisabled={busy} onPress={forgotPassword}>

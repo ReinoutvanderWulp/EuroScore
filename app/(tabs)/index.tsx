@@ -26,7 +26,7 @@ const Index: FunctionComponent = () => {
       <View>
         <FullWidthImage source={logo} />
         <StyledTitle>
-          Join us in 2027 on the 11th, 13th and 15 of may! ✨ Live from Burgas in our host country Bulgaria! 🇧🇬
+          Join us in 2027 on the 11th, 13th and 15th of may! ✨ Live from Burgas in our host country Bulgaria! 🇧🇬
         </StyledTitle>
         <FullWidthImage source={logoBurgas} />
       </View>

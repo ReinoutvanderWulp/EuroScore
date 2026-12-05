@@ -42,9 +42,6 @@ const styles = StyleSheet.create({
   },
   chip: {
     width: 72,
-    height: 52,
-    paddingVertical: 0,
-    paddingHorizontal: 0,
   },
 })
 
@@ -75,6 +72,7 @@ const ScorePicker: FunctionComponent<ScorePickerProps> = ({value, onChange}) => 
             <GradientButton
               key={points}
               label={String(points)}
+              size="compact"
               selected={points === value}
               onPress={() => choose(points)}
               style={styles.chip}

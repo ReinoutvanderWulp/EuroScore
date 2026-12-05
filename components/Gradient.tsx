@@ -3,7 +3,9 @@ import {StyleProp, StyleSheet, ViewStyle} from 'react-native'
 import {LinearGradient} from 'expo-linear-gradient'
 
 // De rood-groene gradient van de app. Header, tabbalk en knoppen gebruiken allemaal dit component.
-const GRADIENT_COLORS = ['#ff0000', '#008000'] as const
+export const GRADIENT_COLORS = ['#ff0000', '#008000'] as const
+export const GRADIENT_START = {x: 0, y: 0}
+export const GRADIENT_END = {x: 1, y: 0}
 
 interface GradientProps {
   // Welke hoeken afgerond zijn: onder (header), boven (tabbalk), alle (knop) of geen
@@ -19,8 +21,8 @@ const Gradient: FunctionComponent<GradientProps> = ({corners = 'none', radius = 
   return (
     <LinearGradient
       colors={GRADIENT_COLORS}
-      start={{x: 0, y: 0}}
-      end={{x: 1, y: 0}}
+      start={GRADIENT_START}
+      end={GRADIENT_END}
       style={[
         StyleSheet.absoluteFill,
         {

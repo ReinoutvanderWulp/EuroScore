@@ -1,7 +1,10 @@
 import {FunctionComponent, ReactNode} from 'react'
-import {Pressable, StyleProp, StyleSheet, Text, ViewStyle} from 'react-native'
-import Gradient from '@/components/Gradient'
+import {ActivityIndicator, Pressable, StyleProp, StyleSheet, Text, View, ViewStyle} from 'react-native'
+import {LinearGradient} from 'expo-linear-gradient'
+import {GRADIENT_COLORS, GRADIENT_END, GRADIENT_START} from '@/components/Gradient'
 import {useThemeColors} from '@/hooks/useThemeColors'
+
+type ButtonSize = 'large' | 'compact'
 
 interface GradientButtonProps {
   label: string
@@ -10,25 +13,22 @@ interface GradientButtonProps {
   // Alleen voor keuzeknoppen (bijvoorbeeld een score): geselecteerd = gradient, anders neutraal.
   // Zonder deze prop is het een gewone actieknop die altijd de gradient heeft.
   selected?: boolean
+  // 'large' voor acties, 'compact' voor keuzeknoppen in een rij of raster
+  size?: ButtonSize
+  loading?: boolean
+  disabled?: boolean
   style?: StyleProp<ViewStyle>
   accessibilityRole?: 'button' | 'link'
 }
 
-const RADIUS = 24
+const SIZES: Record<ButtonSize, {height: number; paddingHorizontal: number; radius: number}> = {
+  large: {height: 56, paddingHorizontal: 24, radius: 28},
+  compact: {height: 48, paddingHorizontal: 8, radius: 14},
+}
 
 const styles = StyleSheet.create({
-  button: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    alignSelf: 'stretch',
-    minHeight: 76,
-    gap: 10,
-    paddingVertical: 28,
-    paddingHorizontal: 40,
-    borderRadius: RADIUS,
-  },
   action: {
+    alignSelf: 'stretch',
     // Een achtergrondkleur is nodig om op Android een schaduw te tonen
     backgroundColor: '#008000',
     elevation: 4,
@@ -41,11 +41,21 @@ const styles = StyleSheet.create({
     opacity: 0.85,
     transform: [{scale: 0.97}],
   },
+  disabled: {
+    opacity: 0.5,
+  },
+  content: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
   label: {
+    flexShrink: 1,
     fontSize: 16,
     fontWeight: 'bold',
     textAlign: 'center',
-    includeFontPadding: false,
   },
 })
 
@@ -54,30 +64,52 @@ const GradientButton: FunctionComponent<GradientButtonProps> = ({
   onPress,
   icon,
   selected,
+  size = 'large',
+  loading = false,
+  disabled = false,
   style,
   accessibilityRole = 'button',
 }) => {
   const colors = useThemeColors()
+  const {height, paddingHorizontal, radius} = SIZES[size]
   const isChoice = selected !== undefined
   const active = selected ?? true
+  const contentStyle = [styles.content, {height, paddingHorizontal, borderRadius: radius}]
+
+  const inner = loading ? (
+    <ActivityIndicator color="#ffffff" />
+  ) : (
+    <>
+      {icon}
+      <Text numberOfLines={1} style={[styles.label, {color: active ? '#ffffff' : colors.text}]}>
+        {label}
+      </Text>
+    </>
+  )
 
   return (
     <Pressable
       onPress={onPress}
+      disabled={disabled || loading}
       accessibilityRole={accessibilityRole}
       accessibilityLabel={label}
-      accessibilityState={isChoice ? {selected: active} : undefined}
+      accessibilityState={{selected: isChoice ? active : undefined, disabled: disabled || loading}}
       style={({pressed}) => [
-        styles.button,
-        isChoice
-          ? {backgroundColor: colors.surface, borderWidth: active ? 0 : 1, borderColor: colors.border}
-          : styles.action,
+        {borderRadius: radius},
+        !isChoice && styles.action,
         style,
         pressed && styles.pressed,
+        disabled && !loading && styles.disabled,
       ]}>
-      {active && <Gradient corners="all" radius={RADIUS} />}
-      {icon}
-      <Text style={[styles.label, {color: active ? '#ffffff' : colors.text}]}>{label}</Text>
+      {active ? (
+        <LinearGradient colors={GRADIENT_COLORS} start={GRADIENT_START} end={GRADIENT_END} style={contentStyle}>
+          {inner}
+        </LinearGradient>
+      ) : (
+        <View style={[contentStyle, {backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border}]}>
+          {inner}
+        </View>
+      )}
     </Pressable>
   )
 }

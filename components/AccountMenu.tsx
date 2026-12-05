@@ -39,8 +39,6 @@ const styles = StyleSheet.create({
   },
   segment: {
     flex: 1,
-    height: 44,
-    paddingVertical: 0,
   },
   row: {
     height: 52,
@@ -83,6 +81,7 @@ const AccountMenu: FunctionComponent = () => {
             <GradientButton
               key={option.value}
               label={option.label}
+              size="compact"
               selected={preference === option.value}
               onPress={() => setPreference(option.value)}
               style={styles.segment}
